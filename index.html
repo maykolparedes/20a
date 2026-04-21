@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Para Anyela 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose-red: #c0392b;
+    --rose-deep: #922b21;
+    --rose-light: #e74c3c;
+    --rose-petal: #f1948a;
+    --gold: #f0c040;
+    --gold-light: #f9e08a;
+    --cream: #fdf6ee;
+    --dark: #1a0a0f;
+    --green: #1e8449;
+    --green-light: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    position: relative;
+  }
+
+  /* ── Partículas ── */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    color: var(--rose-petal);
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 44px 20px 16px;
+    position: relative;
+    z-index: 10;
+  }
+  .header .date-tag {
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeSlideDown 1s ease 0.3s forwards;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 10vw, 68px);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeSlideDown 1s ease 0.6s forwards;
+    text-shadow: 0 0 40px rgba(192,57,43,0.5);
+  }
+  .header h1 span { color: var(--rose-light); display: block; }
+  .header .subtitle {
+    font-size: clamp(14px, 3.5vw, 17px);
+    color: var(--gold-light);
+    font-style: italic;
+    margin-top: 8px;
+    opacity: 0;
+    animation: fadeSlideDown 1s ease 0.9s forwards;
+  }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Audio ── */
+  .audio-section {
+    text-align: center;
+    padding: 10px 20px 6px;
+    position: relative;
+    z-index: 10;
+  }
+  .audio-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  #bgMusic {
+    width: 100%;
+    max-width: 300px;
+    filter: invert(1) sepia(1) saturate(2) hue-rotate(300deg);
+    opacity: 0.65;
+    border-radius: 30px;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 420px;
+    margin: 12px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(240,192,64,0.35), transparent);
+  }
+  .divider span { color: var(--gold); font-size: 16px; }
+
+  /* ── Contador ── */
+  .counter-bar {
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .counter-bar span {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 3.5vw, 18px);
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  #roseCount {
+    font-size: clamp(20px, 5.5vw, 28px);
+    color: var(--rose-light);
+    font-weight: 700;
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── Hint tap ── */
+  .tap-hint {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240,192,64,0.5);
+    padding-bottom: 6px;
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 1s ease 3s forwards;
+  }
+
+  /* ── Grid ── */
+  .roses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 6px 14px 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+  @media (max-width: 340px) {
+    .roses-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ── FLIP CARD ── */
+  .flip-card {
+    aspect-ratio: 1;
+    perspective: 600px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .flip-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+  }
+
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  /* Cara frontal (rosa) */
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flip-front {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Estado no revelado */
+  .flip-card:not(.revealed) .flip-front {
+    background: rgba(255,255,255,0.03);
+  }
+  .flip-card:not(.revealed) .flip-front::after {
+    content: '?';
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 6vw, 28px);
+    color: rgba(255,255,255,0.08);
+  }
+
+  /* Cara trasera (mensaje) */
+  .flip-back {
+    transform: rotateY(180deg);
+    background: radial-gradient(circle at 40% 35%, #5c1a2a, #1a0a0f 80%);
+    border: 1.5px solid rgba(240,192,64,0.4);
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    text-align: center;
+    box-shadow: inset 0 0 20px rgba(192,57,43,0.2), 0 0 20px rgba(240,192,64,0.15);
+  }
+  .flip-back .back-emoji {
+    font-size: clamp(14px, 4.5vw, 20px);
+    line-height: 1;
+  }
+  .flip-back .back-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(8.5px, 2.5vw, 12px);
+    color: var(--gold-light);
+    line-height: 1.3;
+  }
+  .flip-back .back-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(7px, 2vw, 10px);
+    color: rgba(240,192,64,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* Número en esquina */
+  .rose-number {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 9px;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .flip-card.revealed .rose-number { opacity: 1; }
+
+  /* Glow al revelar */
+  .flip-card.revealed .flip-front {
+    animation: roseAppear 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes roseAppear {
+    0%   { transform: scale(0) rotate(-180deg); }
+    60%  { transform: scale(1.15) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* Glow continuo */
+  .flip-card.revealed::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,192,64,0.35) 0%, transparent 70%);
+    animation: glowPulse 2.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.08); }
+  }
+
+  /* Burst */
+  .rose-burst {
+    position: absolute;
+    pointer-events: none;
+    animation: burstAway 1s ease forwards;
+    z-index: 20;
+    font-size: 14px;
+  }
+  @keyframes burstAway {
+    0%   { transform: translate(-50%,-50%) translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* SVG rosa */
+  .rose-svg-wrap {
+    width: 82%;
+    height: 82%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .flip-card.revealed .rose-svg-wrap { opacity: 1; }
+
+  /* ── Mensaje de amor ── */
+  .love-message {
+    max-width: 460px;
+    margin: 6px auto 30px;
+    padding: 28px 24px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .love-message.show { opacity: 1; transform: translateY(0); }
+  .love-message::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(192,57,43,0.12), rgba(240,192,64,0.07));
+    border: 1px solid rgba(240,192,64,0.22);
+    backdrop-filter: blur(4px);
+  }
+  .love-message .ornament {
+    font-size: 26px;
+    margin-bottom: 10px;
+    display: block;
+    animation: spin3d 8s linear infinite;
+  }
+  @keyframes spin3d {
+    from { transform: rotateY(0deg); }
+    to   { transform: rotateY(360deg); }
+  }
+  .love-message p {
+    font-size: clamp(14px, 3.8vw, 18px);
+    color: var(--cream);
+    line-height: 1.8;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .love-message p strong {
+    color: var(--gold-light);
+    font-style: normal;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+  }
+  .love-message .firma {
+    margin-top: 18px;
+    font-size: clamp(12px, 3vw, 15px);
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Final ── */
+  .final-heart {
+    text-align: center;
+    padding: 10px 20px 60px;
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  .final-heart.show { opacity: 1; }
+  .big-heart {
+    font-size: clamp(50px, 15vw, 85px);
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(231,76,60,0.8));
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.15); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.1); }
+  }
+  .final-text {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin-top: 10px;
+    font-size: clamp(15px, 4vw, 21px);
+  }
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="header">
+  <div class="date-tag">✨ 20 de Abril · Día de las 20 Flores ✨</div>
+  <h1>Para ti,<span>Mi Amor</span></h1>
+  <p class="subtitle">20 rosas, un solo corazón</p>
+</div>
+
+<div class="audio-section">
+  <span class="audio-label">🎵 Para ti, con amor</span>
+  <audio id="bgMusic" controls loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<div class="divider"><span>❋</span></div>
+
+<div class="counter-bar">
+  <span>🌹 <span id="roseCount">0</span> / 20 rosas entregadas</span>
+</div>
+
+<p class="tap-hint">✦ toca cada rosa para ver su mensaje ✦</p>
+
+<div class="roses-grid" id="rosesGrid"></div>
+
+<div class="divider"><span>❋</span></div>
+
+<div class="love-message" id="loveMsg">
+  <span class="ornament">💌</span>
+  <p>
+    <strong>Mi niña hermosa</strong>, cada rosa que aparece aquí lleva un pedacito de mi corazón.<br><br>
+    Hoy el mundo celebra las flores, pero yo te celebro a <strong>ti</strong> todos los días.
+    Tu sonrisa es la más bonita que he visto, tu voz es mi canción favorita,
+    y estar a tu lado es el regalo más grande que la vida me ha dado.<br><br>
+    Estas <strong>20 rosas</strong> no son suficientes para decirte todo lo que siento,
+    pero son el comienzo de infinitas formas de demostrarte cuánto te quiero.<br><br>
+    Gracias por existir, por ser tú, por ser <strong>mía</strong>. 🌹
+  </p>
+  <p class="firma">— Con todo mi amor, siempre 💛</p>
+</div>
+
+<div class="final-heart" id="finalHeart">
+  <div class="big-heart">❤️</div>
+  <p class="final-text">Te amo, Anyela 🌹</p>
+</div>
+
+<script>
+/* ── Mensajes del reverso de cada rosa ── */
+const backMessages = [
+  { emoji: '🌹', msg: 'Eres la razón de mi sonrisa cada mañana' },
+  { emoji: '💫', msg: 'Contigo todo brilla más' },
+  { emoji: '❤️', msg: 'Mi corazón te eligió a ti' },
+  { emoji: '🌸', msg: 'Eres única, irrepetible mi amor' },
+  { emoji: '✨', msg: 'Tu mirada es mi lugar favorito' },
+  { emoji: '💕', msg: 'Gracias por existir en mi vida' },
+  { emoji: '🌺', msg: 'Eres lo más bonito que me pasó' },
+  { emoji: '🦋', msg: 'Me das mariposas cada vez que te veo' },
+  { emoji: '💛', msg: 'Eres mi calma y mi alegría' },
+  { emoji: '🌙', msg: 'Pienso en ti antes de dormir' },
+  { emoji: '💎', msg: 'Vales más que todo el oro del mundo' },
+  { emoji: '🌊', msg: 'Me pierdo en tus ojos como en el mar' },
+  { emoji: '🎶', msg: 'Eres la canción que nunca me canso de escuchar' },
+  { emoji: '🔥', msg: 'Me encendes el alma cuando sonríes' },
+  { emoji: '🌟', msg: 'Eres mi estrella más brillante' },
+  { emoji: '🍀', msg: 'Tenerte es mi mayor suerte' },
+  { emoji: '🌈', msg: 'Contigo hasta los días grises se vuelven color' },
+  { emoji: '💞', msg: 'Cada día me enamoro más de ti' },
+  { emoji: '🕊️', msg: 'A tu lado soy la mejor versión de mí' },
+  { emoji: '👑', msg: 'Eres mi reina, hoy y siempre, Anyela' },
+];
+
+/* ── Partículas ── */
+const particlesEl = document.getElementById('particles');
+const symbols = ['❤️','🌸','✨','💫','🌹','💕','🌺','⭐'];
+for (let i = 0; i < 26; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.fontSize = (9 + Math.random() * 14) + 'px';
+  p.style.animationDuration = (9 + Math.random() * 14) + 's';
+  p.style.animationDelay = (Math.random() * 16) + 's';
+  particlesEl.appendChild(p);
+}
+
+/* ── SVG Rosa ── */
+function createRoseSVG(idx) {
+  const palettes = [
+    ['#e74c3c','#c0392b','#922b21'],
+    ['#e91e8c','#c2185b','#880e4f'],
+    ['#ff6b6b','#e74c3c','#c0392b'],
+    ['#ff9800','#f57c00','#e65100'],
+    ['#e040fb','#ab47bc','#7b1fa2'],
+  ];
+  const g = ['#27ae60','#1e8449'];
+  const c = palettes[idx % palettes.length];
+  return `<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+    <defs>
+      <radialGradient id="rg${idx}" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="${c[2]}"/>
+        <stop offset="100%" stop-color="${c[0]}"/>
+      </radialGradient>
+    </defs>
+    <path d="M50 85 Q44 98 40 112" stroke="${g[0]}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M50 85 Q56 98 60 112" stroke="${g[0]}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="40" cy="96" rx="10" ry="5" fill="${g[0]}" transform="rotate(-30 40 96)"/>
+    <ellipse cx="61" cy="100" rx="10" ry="5" fill="${g[1]}" transform="rotate(30 61 100)"/>
+    <ellipse cx="50" cy="52" rx="13" ry="18" fill="${c[0]}" opacity="0.85"/>
+    <ellipse cx="32" cy="58" rx="13" ry="16" fill="${c[0]}" opacity="0.8" transform="rotate(-40 32 58)"/>
+    <ellipse cx="68" cy="58" rx="13" ry="16" fill="${c[0]}" opacity="0.8" transform="rotate(40 68 58)"/>
+    <ellipse cx="36" cy="72" rx="14" ry="15" fill="${c[1]}" opacity="0.8" transform="rotate(-20 36 72)"/>
+    <ellipse cx="64" cy="72" rx="14" ry="15" fill="${c[1]}" opacity="0.8" transform="rotate(20 64 72)"/>
+    <ellipse cx="50" cy="78" rx="13" ry="14" fill="${c[1]}" opacity="0.85"/>
+    <ellipse cx="50" cy="58" rx="10" ry="14" fill="url(#rg${idx})" opacity="0.9"/>
+    <ellipse cx="37" cy="63" rx="10" ry="12" fill="url(#rg${idx})" opacity="0.88" transform="rotate(-30 37 63)"/>
+    <ellipse cx="63" cy="63" rx="10" ry="12" fill="url(#rg${idx})" opacity="0.88" transform="rotate(30 63 63)"/>
+    <circle cx="50" cy="55" r="10" fill="${c[1]}"/>
+    <circle cx="50" cy="55" r="7" fill="${c[0]}"/>
+    <circle cx="50" cy="55" r="4" fill="${c[2]}"/>
+    <circle cx="48" cy="53" r="1.5" fill="rgba(255,255,255,0.5)"/>
+  </svg>`;
+}
+
+/* ── Crear tarjetas ── */
+const grid = document.getElementById('rosesGrid');
+const cards = [];
+
+for (let i = 0; i < 20; i++) {
+  const data = backMessages[i];
+
+  // Contenedor flip
+  const card = document.createElement('div');
+  card.className = 'flip-card';
+  card.style.position = 'relative';
+
+  // Inner
+  const inner = document.createElement('div');
+  inner.className = 'flip-inner';
+
+  // Frente
+  const front = document.createElement('div');
+  front.className = 'flip-front';
+  const wrap = document.createElement('div');
+  wrap.className = 'rose-svg-wrap';
+  wrap.innerHTML = createRoseSVG(i);
+  front.appendChild(wrap);
+
+  // Reverso
+  const back = document.createElement('div');
+  back.className = 'flip-back';
+  back.innerHTML = `
+    <div class="back-emoji">${data.emoji}</div>
+    <div class="back-msg">${data.msg}</div>
+    <div class="back-num">Rosa ${i + 1}</div>
+  `;
+
+  inner.appendChild(front);
+  inner.appendChild(back);
+
+  // Número
+  const num = document.createElement('div');
+  num.className = 'rose-number';
+  num.textContent = i + 1;
+
+  card.appendChild(inner);
+  card.appendChild(num);
+  grid.appendChild(card);
+
+  // Flip al tocar (solo si está revelada)
+  card.addEventListener('click', () => {
+    if (!card.classList.contains('revealed')) return;
+    card.classList.toggle('flipped');
+  });
+
+  cards.push(card);
+}
+
+/* ── Revelar rosas ── */
+let revealed = 0;
+const countEl = document.getElementById('roseCount');
+const loveMsg = document.getElementById('loveMsg');
+const finalHeart = document.getElementById('finalHeart');
+
+function revealNext() {
+  if (revealed >= 20) return;
+  const card = cards[revealed];
+  revealed++;
+
+  card.classList.add('revealed');
+
+  // Contador
+  countEl.textContent = revealed;
+  countEl.style.transform = 'scale(1.4)';
+  setTimeout(() => { countEl.style.transform = 'scale(1)'; }, 300);
+
+  // Burst
+  for (let b = 0; b < 5; b++) {
+    const burst = document.createElement('div');
+    burst.className = 'rose-burst';
+    burst.textContent = ['❤️','✨','🌸','💕','🌺'][Math.floor(Math.random() * 5)];
+    const angle = (Math.random() * Math.PI * 2);
+    const dist = 28 + Math.random() * 36;
+    burst.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    burst.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    burst.style.left = '50%';
+    burst.style.top = '50%';
+    burst.style.animationDelay = (b * 70) + 'ms';
+    card.appendChild(burst);
+    setTimeout(() => burst.remove(), 1300);
+  }
+
+  if (revealed === 10) setTimeout(() => loveMsg.classList.add('show'), 500);
+  if (revealed === 20) setTimeout(() => finalHeart.classList.add('show'), 800);
+}
+
+let interval;
+setTimeout(() => {
+  interval = setInterval(() => {
+    revealNext();
+    if (revealed >= 20) clearInterval(interval);
+  }, 1000);
+}, 2000);
+
+/* ── Auto-play ── */
+const audio = document.getElementById('bgMusic');
+document.addEventListener('click', () => {
+  if (audio.paused) audio.play().catch(() => {});
+}, { once: true });
+setTimeout(() => { audio.play().catch(() => {}); }, 600);
+</script>
+</body>
+</html>
